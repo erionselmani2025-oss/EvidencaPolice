@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0b1b2a" />
+<title>Evidenca 2026</title>
+
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+
+<style>
+:root{
+--bg: #07141f;
+--panel: #0b1b2a;
+--panel2:#0e2538;
+--text:#eaf2ff;
+--muted:#a9bdd6;
+--line: rgba(255,255,255,.10);
+--accent:#2ea0ff;
+
+--radius: 16px;
+--pad: clamp(12px, 2.2vw, 18px);
+--fz: clamp(15px, 2.1vw, 18px);
+--fzH: clamp(18px, 2.8vw, 24px);
+--fzSmall: clamp(13px, 1.8vw, 15px);
+
+--tapH: 46px;
+}
+
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+background: radial-gradient(1200px 700px at 15% 0%, #102b44 0%, var(--bg) 55%);
+color:var(--text);
+font-size: var(--fz);
+}
+
+.wrap{
+max-width: 1100px;
+margin: 0 auto;
+padding: calc(var(--pad) + env(safe-area-inset-top)) var(--pad) calc(var(--pad) + env(safe-area-inset-bottom));
+}
+
+.header{
+display:flex;
+align-items:center;
+gap: 12px;
+padding: var(--pad);
+background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+border: 1px solid var(--line);
+border-radius: var(--radius);
+backdrop-filter: blur(10px);
+}
+
+.appIcon{
+width: 46px; height: 46px;
+border-radius: 12px;
+background: #0d2a44;
+display:grid; place-items:center;
+overflow:hidden;
+border:1px solid rgba(255,255,255,.12);
+flex: 0 0 auto;
+}
+.appIcon img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+.titleBlock{ line-height:1.15; }
+.titleBlock h1{
+margin:0;
+font-size: var(--fzH);
+letter-spacing: .5px;
+}
+.titleBlock p{
+margin: 4px 0 0;
+color: var(--muted);
+font-size: var(--fzSmall);
+}
+
+.controls{
+margin-top: 12px;
+padding: var(--pad);
+background: rgba(255,255,255,.03);
+border: 1px solid var(--line);
+border-radius: var(--radius);
+display:grid;
+grid-template-columns: 1fr;
+gap: 12px;
+}
+
+.row{
+display:flex;
+flex-wrap: wrap;
+gap: 10px;
+align-items:center;
+justify-content: space-between;
+}
+
+.field{
+display:flex;
+gap: 10px;
+align-items:center;
+flex-wrap: wrap;
+}
+
+label{ color: var(--muted); font-size: var(--fzSmall); }
+
+select, button, input{
+font: inherit;
+}
+
+select, input{
+height: var(--tapH);
+padding: 10px 12px;
+border-radius: 12px;
+border: 1px solid rgba(255,255,255,.12);
+background: rgba(10, 28, 44, .75);
+color: var(--text);
+outline: none;
+min-width: 160px;
+}
+input[type="number"]{ min-width: 120px; }
+
+button{
+height: var(--tapH);
+padding: 10px 14px;
+border-radius: 12px;
+border: 1px solid rgba(255,255,255,.12);
+background: rgba(10, 28, 44, .65);
+color: var(--text);
+cursor:pointer;
+transition: .15s transform ease, .15s background ease;
+touch-action: manipulation;
+user-select:none;
+}
+button:active{ transform: scale(.98); }
+.primary{
+background: linear-gradient(180deg, rgba(46,160,255,.95), rgba(46,160,255,.65));
+border-color: rgba(46,160,255,.55);
+color: #062033;
+font-weight: 700;
+}
+.danger{
+background: rgba(255,80,80,.10);
+border-color: rgba(255,80,80,.35);
+color: #ffd7d7;
+}
+
+.tableWrap{
+margin-top: 12px;
+background: rgba(255,255,255,.03);
+border: 1px solid var(--line);
+border-radius: var(--radius);
+overflow: hidden;
+}
+
+.scroll{
+overflow:auto;
+-webkit-overflow-scrolling: touch;
+}
+
+table{
+width: 100%;
+border-collapse: separate;
+border-spacing: 0;
+min-width: 920px; /* e mban tabelën të rregullt; në iPhone scroll horizontal */
+}
+
+thead th{
+position: sticky;
+top: 0;
+z-index: 5;
+background: rgba(12, 33, 51, .98);
+border-bottom: 1px solid var(--line);
+text-align: left;
+padding: 12px 10px;
+font-size: var(--fzSmall);
+color: var(--muted);
+white-space: nowrap;
+}
+
+tbody td{
+border-bottom: 1px solid rgba(255,255,255,.06);
+padding: 10px;
+vertical-align: middle;
+}
+
+tbody tr:last-child td{ border-bottom: none; }
+
+.dateCell{
+font-weight: 800;
+letter-spacing: .2px;
+white-space: nowrap;
+}
+
+.statusSelect{
+min-width: 220px;
+font-weight: 700;
+}
+
+.smallInput{
+min-width: 150px;
+width: 100%;
+}
+
+.numInput{
+min-width: 120px;
+width: 120px;
+text-align: center;
+font-weight: 800;
+}
+
+/* Status colors (aplikohet në select me inline style) */
+.statusPune{ background: rgba(40, 180, 90, .18) !important; border-color: rgba(40,180,90,.35) !important; }
+.statusPushimJavor{ background: rgba(160, 180, 200, .16) !important; border-color: rgba(160,180,200,.30) !important; }
+.statusPushimVjetor{ background: rgba(255, 196, 0, .16) !important; border-color: rgba(255,196,0,.32) !important; }
+.statusKompenzim{ background: rgba(140, 100, 255, .16) !important; border-color: rgba(140,100,255,.32) !important; }
+.statusMjeksor{ background: rgba(255, 80, 80, .14) !important; border-color: rgba(255,80,80,.30) !important; }
+.statusDitelire{ background: rgba(46, 160, 255, .14) !important; border-color: rgba(46,160,255,.30) !important; }
+.statusPlanOperativ{ background: rgba(255, 140, 0, .14) !important; border-color: rgba(255,140,0,.30) !important; }
+
+.totals{
+padding: 14px 12px;
+border-top: 1px solid var(--line);
+background: rgba(12, 33, 51, .70);
+}
+
+.totals h3{
+margin: 0 0 10px;
+font-size: clamp(16px, 2.2vw, 20px);
+letter-spacing: .4px;
+}
+
+.totGrid{
+display:grid;
+grid-template-columns: repeat(5, minmax(120px, 1fr));
+gap: 10px;
+}
+
+.totBox{
+background: rgba(255,255,255,.04);
+border: 1px solid rgba(255,255,255,.10);
+border-radius: 14px;
+padding: 12px;
+text-align: center; /* qendra */
+}
+
+.totBox .k{
+color: var(--muted);
+font-size: var(--fzSmall);
+margin-bottom: 6px;
+}
+.totBox .v{
+font-size: clamp(20px, 3vw, 28px);
+font-weight: 900; /* i theksuar */
+letter-spacing: .5px;
+}
+
+.tip{
+margin-top: 10px;
+color: var(--muted);
+font-size: var(--fzSmall);
+text-align: center;
+}
+
+/* Mobile: tabela le të scroll, kontrollet stacked, inputs bigger */
+@media (max-width: 520px){
+.appIcon{ width: 44px; height: 44px; }
+select, input, button{ width: 100%; min-width: unset; }
+.row{ flex-direction: column; align-items: stretch; }
+.field{ width: 100%; }
+.controls{ gap: 10px; }
+.totGrid{ grid-template-columns: repeat(2, minmax(140px, 1fr)); }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="header">
+<div class="appIcon" title="Evidenca 2026">
+<img src="icons/icon-192.png" alt="Icon" />
+</div>
+<div class="titleBlock">
+<h1>EVIDENCA 2026</h1>
+<p>Kosovo Police — Daily Log (PWA / Offline)</p>
+</div>
+</div>
+
+<div class="controls">
+<div class="row">
+<div class="field">
+<label for="monthSelect">Muaji</label>
+<select id="monthSelect"></select>
+</div>
+
+<div class="field">
+<button id="resetMonth" class="danger" type="button">Reset muajin</button>
+<button id="exportCsv" class="primary" type="button">Export CSV</button>
+</div>
+</div>
+</div>
+
+<div class="tableWrap">
+<div class="scroll">
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Status</th>
+<th>Njësia</th>
+<th>Raste</th>
+<th>Shënime zyrtare</th>
+<th>Raporte polici</th>
+<th>Tiketa trafiku</th>
+<th>Info inteligjente</th>
+</tr>
+</thead>
+<tbody id="tbody"></tbody>
+</table>
+</div>
+
+<div class="totals">
+<h3>TOTAL (muaji i zgjedhur)</h3>
+<div class="totGrid" id="totGrid">
+<!-- mbushet me JS -->
+</div>
+<div class="tip">Në iPhone: Share → “Add to Home Screen” për me u shfaq si app.</div>
+</div>
+</div>
+</div>
+
+<script>
+(() => {
+const YEAR = 2026;
+
+const monthNames = [
+"Janar","Shkurt","Mars","Prill","Maj","Qershor",
+"Korrik","Gusht","Shtator","Tetor","Nëntor","Dhjetor"
+];
+
+const STATUS = [
+{ value: "Pune", cls: "statusPune" },
+{ value: "Pushim Javor", cls: "statusPushimJavor" },
+{ value: "Pushim Vjetor", cls: "statusPushimVjetor" },
+{ value: "Pushim me kompenzim", cls: "statusKompenzim" },
+{ value: "Pushim Mjeksor", cls: "statusMjeksor" },
+{ value: "Dite e lire", cls: "statusDitelire" },
+{ value: "Plan Operativ", cls: "statusPlanOperativ" },
+];
+
+const FIELDS_NUM = [
+{ key: "raste", label: "Raste" },
+{ key: "shenime", label: "Shënime zyrtare" },
+{ key: "raporte", label: "Raporte polici" },
+{ key: "tiketa", label: "Tiketa trafiku" },
+{ key: "info", label: "Info inteligjente" },
+];
+
+const monthSelect = document.getElementById("monthSelect");
+const tbody = document.getElementById("tbody");
+const resetMonthBtn = document.getElementById("resetMonth");
+const exportBtn = document.getElementById("exportCsv");
+const totGrid = document.getElementById("totGrid");
+
+// ========== Helpers ==========
+const pad2 = (n) => String(n).padStart(2,'0');
+const fmtDateEU = (d) => `${pad2(d.getDate())}.${pad2(d.getMonth()+1)}.${d.getFullYear()}`;
+const keyForDate = (d) => `ev_${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+
+const getSaved = (d) => {
+try {
+const raw = localStorage.getItem(keyForDate(d));
+return raw ? JSON.parse(raw) : null;
+} catch { return null; }
+};
+
+const saveDay = (d, obj) => {
+localStorage.setItem(keyForDate(d), JSON.stringify(obj));
+};
+
+const defaultStatusForDate = (d) => {
+const day = d.getDay(); // 0 Sun, 6 Sat
+// Pushim javor: shtun + diel
+if (day === 6 || day === 0) return "Pushim Javor";
+return "Pune";
+};
+
+const statusClass = (statusValue) => {
+const s = STATUS.find(x => x.value === statusValue);
+return s ? s.cls : "";
+};
+
+const daysInMonth = (year, monthIndex) => new Date(year, monthIndex + 1, 0).getDate();
+
+// ========== UI Build ==========
+function buildMonthSelect(){
+monthSelect.innerHTML = "";
+monthNames.forEach((name, i) => {
+const opt = document.createElement("option");
+opt.value = String(i);
+opt.textContent = name;
+monthSelect.appendChild(opt);
+});
+monthSelect.value = "0"; // Janar default
+}
+
+function buildTotalsBoxes(){
+totGrid.innerHTML = "";
+FIELDS_NUM.forEach(f => {
+const box = document.createElement("div");
+box.className = "totBox";
+box.innerHTML = `<div class="k">${f.label}</div><div class="v" id="tot_${f.key}">0</div>`;
+totGrid.appendChild(box);
+});
+}
+
+function renderMonth(monthIndex){
+tbody.innerHTML = "";
+const totalDays = daysInMonth(YEAR, monthIndex);
+
+for(let day=1; day<=totalDays; day++){
+const d = new Date(YEAR, monthIndex, day);
+
+const saved = getSaved(d);
+const model = saved || {
+date: fmtDateEU(d),
+status: defaultStatusForDate(d),
+njesia: "",
+raste: 0,
+shenime: 0,
+raporte: 0,
+tiketa: 0,
+info: 0
+};
+
+const tr = document.createElement("tr");
+
+// Date
+const tdDate = document.createElement("td");
+tdDate.className = "dateCell";
+tdDate.textContent = model.date;
+tr.appendChild(tdDate);
+
+// Status (asnjë fshirje kolonash — vetëm evidencë)
+const tdStatus = document.createElement("td");
+const sel = document.createElement("select");
+sel.className = `statusSelect ${statusClass(model.status)}`;
+STATUS.forEach(s => {
+const o = document.createElement("option");
+o.value = s.value;
+o.textContent = s.value;
+if (s.value === model.status) o.selected = true;
+sel.appendChild(o);
+});
+sel.addEventListener("change", () => {
+const newStatus = sel.value;
+sel.className = `statusSelect ${statusClass(newStatus)}`;
+model.status = newStatus;
+saveDay(d, model);
+});
+tdStatus.appendChild(sel);
+tr.appendChild(tdStatus);
+
+// Njësia
+const tdNjesia = document.createElement("td");
+const inpNjesia = document.createElement("input");
+inpNjesia.className = "smallInput";
+inpNjesia.placeholder = "p.sh. Njësia...";
+inpNjesia.value = model.njesia || "";
+inpNjesia.addEventListener("input", () => {
+model.njesia = inpNjesia.value;
+saveDay(d, model);
+});
+tdNjesia.appendChild(inpNjesia);
+tr.appendChild(tdNjesia);
+
+// Num fields
+const makeNumCell = (key) => {
+const td = document.createElement("td");
+const inp = document.createElement("input");
+inp.type = "number";
+inp.min = "0";
+inp.step = "1";
+inp.inputMode = "numeric";
+inp.className = "numInput";
+inp.value = Number(model[key] || 0);
+
+inp.addEventListener("input", () => {
+const v = Math.max(0, parseInt(inp.value || "0", 10));
+model[key] = isNaN(v) ? 0 : v;
+saveDay(d, model);
+recalcTotals(monthIndex);
+});
+
+td.appendChild(inp);
+return td;
+};
+
+tr.appendChild(makeNumCell("raste"));
+tr.appendChild(makeNumCell("shenime"));
+tr.appendChild(makeNumCell("raporte"));
+tr.appendChild(makeNumCell("tiketa"));
+tr.appendChild(makeNumCell("info"));
+
+tbody.appendChild(tr);
+
+// ruaje default model nëse s’kishte asgjë të ruajtur
+if (!saved) saveDay(d, model);
+}
+
+recalcTotals(monthIndex);
+}
+
+function recalcTotals(monthIndex){
+const totals = { raste:0, shenime:0, raporte:0, tiketa:0, info:0 };
+const totalDays = daysInMonth(YEAR, monthIndex);
+
+for(let day=1; day<=totalDays; day++){
+const d = new Date(YEAR, monthIndex, day);
+const saved = getSaved(d);
+if (!saved) continue;
+
+for (const f of FIELDS_NUM){
+totals[f.key] += Number(saved[f.key] || 0);
+}
+}
+
+for (const f of FIELDS_NUM){
+const el = document.getElementById(`tot_${f.key}`);
+if (el) el.textContent = String(totals[f.key]);
+}
+}
+
+function resetMonth(monthIndex){
+const totalDays = daysInMonth(YEAR, monthIndex);
+for(let day=1; day<=totalDays; day++){
+const d = new Date(YEAR, monthIndex, day);
+localStorage.removeItem(keyForDate(d));
+}
+renderMonth(monthIndex);
+}
+
+function exportCSV(monthIndex){
+const totalDays = daysInMonth(YEAR, monthIndex);
+const rows = [];
+rows.push([
+"Data","Status","Njesia","Raste","Shenime zyrtare","Raporte polici","Tiketa trafiku","Info inteligjente"
+]);
+
+for(let day=1; day<=totalDays; day++){
+const d = new Date(YEAR, monthIndex, day);
+const saved = getSaved(d);
+const model = saved || {
+date: fmtDateEU(d),
+status: defaultStatusForDate(d),
+njesia: "",
+raste: 0, shenime: 0, raporte: 0, tiketa: 0, info: 0
+};
+
+rows.push([
+model.date,
+model.status,
+(model.njesia || "").replaceAll('"','""'),
+model.raste ?? 0,
+model.shenime ?? 0,
+model.raporte ?? 0,
+model.tiketa ?? 0,
+model.info ?? 0
+]);
+}
+
+const csv = rows.map(r => r.map(v => `"${String(v)}"`).join(",")).join("\n");
+const blob = new Blob([csv], {type:"text/csv;charset=utf-8"});
+const url = URL.createObjectURL(blob);
+
+const a = document.createElement("a");
+a.href = url;
+a.download = `Evidenca_${monthNames[monthIndex]}_${YEAR}.csv`;
+document.body.appendChild(a);
+a.click();
+a.remove();
+URL.revokeObjectURL(url);
+}
+
+// ========== Events ==========
+monthSelect.addEventListener("change", () => {
+const m = parseInt(monthSelect.value, 10);
+renderMonth(m);
+});
+
+resetMonthBtn.addEventListener("click", () => {
+const m = parseInt(monthSelect.value, 10);
+if (confirm("Me i fshi të gjitha të dhënat e këtij muaji?")) resetMonth(m);
+});
+
+exportBtn.addEventListener("click", () => {
+const m = parseInt(monthSelect.value, 10);
+exportCSV(m);
+});
+
+// PWA SW
+if ("serviceWorker" in navigator) {
+window.addEventListener("load", () => {
+navigator.serviceWorker.register("./sw.js").catch(()=>{});
+});
+}
+
+// Init
+buildMonthSelect();
+buildTotalsBoxes();
+renderMonth(0);
+})();
+</script>
+</body>
+</html>
